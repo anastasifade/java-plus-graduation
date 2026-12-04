@@ -1,4 +1,4 @@
-package ru.practicum.core.users.controller;
+package ru.practicum.users.controller;
 
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
@@ -7,11 +7,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
-import ru.practicum.common.dto.user.UserShortDto;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.core.users.dto.NewUserRequest;
-import ru.practicum.core.users.dto.UserDto;
-import ru.practicum.core.users.service.UserService;
+import ru.practicum.users.dto.NewUserRequest;
+import ru.practicum.users.dto.UserDto;
+import ru.practicum.users.service.UserService;
 
 import java.util.List;
 

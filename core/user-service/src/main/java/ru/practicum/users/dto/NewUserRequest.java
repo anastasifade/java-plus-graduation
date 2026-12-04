@@ -1,10 +1,10 @@
-package ru.practicum.core.users.dto;
+package ru.practicum.users.dto;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
-import static ru.practicum.core.users.constants.DtoConstants.*;
+import static ru.practicum.users.constants.DtoConstants.*;
 
 public record NewUserRequest(
         @NotBlank(message = "Username cannot be blank.")

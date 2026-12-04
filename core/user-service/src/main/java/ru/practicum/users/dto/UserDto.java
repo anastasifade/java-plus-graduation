@@ -1,4 +1,4 @@
-package ru.practicum.core.users.dto;
+package ru.practicum.users.dto;
 
 public record UserDto(
         Long id,

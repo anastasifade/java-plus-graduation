@@ -1,9 +1,9 @@
-package ru.practicum.core.users.repository;
+package ru.practicum.users.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
-import ru.practicum.core.users.model.User;
+import ru.practicum.users.model.User;
 
 import java.util.List;
 

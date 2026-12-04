@@ -1,8 +1,8 @@
-package ru.practicum.core.users.service;
+package ru.practicum.users.service;
 
 import ru.practicum.common.dto.user.UserShortDto;
-import ru.practicum.core.users.dto.NewUserRequest;
-import ru.practicum.core.users.dto.UserDto;
+import ru.practicum.users.dto.NewUserRequest;
+import ru.practicum.users.dto.UserDto;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package ru.practicum.core.users.model;
+package ru.practicum.users.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -28,6 +28,6 @@ public class User {
     public String toString() {
         return "User{" +
                 "id=" + id +
-               "}";
+                "}";
     }
 }

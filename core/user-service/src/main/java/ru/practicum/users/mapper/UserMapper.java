@@ -1,10 +1,10 @@
-package ru.practicum.core.users.mapper;
+package ru.practicum.users.mapper;
 
 import lombok.experimental.UtilityClass;
 import ru.practicum.common.dto.user.UserShortDto;
-import ru.practicum.core.users.dto.NewUserRequest;
-import ru.practicum.core.users.dto.UserDto;
-import ru.practicum.core.users.model.User;
+import ru.practicum.users.dto.NewUserRequest;
+import ru.practicum.users.dto.UserDto;
+import ru.practicum.users.model.User;
 
 @UtilityClass
 public class UserMapper {

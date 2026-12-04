@@ -1,18 +1,18 @@
-package ru.practicum.core.users.service;
+package ru.practicum.users.service;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.common.exception.ConflictException;
+import ru.practicum.common.exception.NotFoundException;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.core.users.dto.NewUserRequest;
-import ru.practicum.core.users.dto.UserDto;
-import ru.practicum.core.users.exception.ConflictException;
-import ru.practicum.core.users.exception.NotFoundException;
-import ru.practicum.core.users.mapper.UserMapper;
-import ru.practicum.core.users.model.User;
-import ru.practicum.core.users.repository.UserRepository;
+import ru.practicum.users.dto.NewUserRequest;
+import ru.practicum.users.dto.UserDto;
+import ru.practicum.users.mapper.UserMapper;
+import ru.practicum.users.model.User;
+import ru.practicum.users.repository.UserRepository;
 
 import java.util.List;
 
