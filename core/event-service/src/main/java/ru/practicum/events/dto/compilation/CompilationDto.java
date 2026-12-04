@@ -1,13 +1,15 @@
-package ru.practicum.main.dto.compilation;
+package ru.practicum.events.dto.compilation;
 
-import ru.practicum.main.dto.event.EventShortDto;
+import lombok.Builder;
+import ru.practicum.common.dto.event.EventShortDto;
 
-import java.util.Set;
+import java.util.List;
 
+@Builder(toBuilder = true)
 public record CompilationDto(
         Long id,
         String title,
-        Set<EventShortDto> events,
+        List<EventShortDto> events,
         Boolean pinned
 ) {
 }

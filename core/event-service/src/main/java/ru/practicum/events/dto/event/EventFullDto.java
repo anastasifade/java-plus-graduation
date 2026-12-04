@@ -1,14 +1,16 @@
-package ru.practicum.main.dto.event;
+package ru.practicum.events.dto.event;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import ru.practicum.main.dto.category.CategoryDto;
-import ru.practicum.main.dto.user.UserShortDto;
-import ru.practicum.main.enums.EventState;
+import lombok.Builder;
+import ru.practicum.common.dto.event.CategoryDto;
+import ru.practicum.common.dto.event.EventState;
+import ru.practicum.common.dto.user.UserShortDto;
 
 import java.time.LocalDateTime;
 
-import static ru.practicum.main.constants.DtoConstants.DATE_TIME_PATTERN;
+import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
 
+@Builder(toBuilder = true)
 public record EventFullDto(
         Long id,
 

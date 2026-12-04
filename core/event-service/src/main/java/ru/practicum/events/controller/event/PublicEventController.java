@@ -1,4 +1,4 @@
-package ru.practicum.main.controller.publicapi;
+package ru.practicum.events.controller.event;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Positive;
@@ -7,22 +7,19 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.common.dto.event.EventShortDto;
+import ru.practicum.common.exception.BadRequestException;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.main.client.StatsClientOrchestrator;
-import ru.practicum.main.dto.event.EventFullDto;
-import ru.practicum.main.dto.event.EventSearchParams;
-import ru.practicum.main.dto.event.EventShortDto;
-import ru.practicum.main.enums.EventSort;
-import ru.practicum.main.exception.BadRequestException;
-import ru.practicum.main.exception.ForbiddenException;
-import ru.practicum.main.service.event.PublicEventService;
-import ru.practicum.main.service.subscription.SubscriptionService;
+import ru.practicum.events.client.stats.StatsClientGateway;
+import ru.practicum.events.dto.event.EventFullDto;
+import ru.practicum.events.dto.event.EventSearchParams;
+import ru.practicum.events.enums.EventSort;
+import ru.practicum.events.service.event.EventOrchestrator;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static ru.practicum.main.constants.DtoConstants.DATE_TIME_PATTERN;
-import static ru.practicum.main.constants.HeaderConstants.X_USER_ID;
+import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
 
 @Loggable
 @Validated
@@ -31,14 +28,12 @@ import static ru.practicum.main.constants.HeaderConstants.X_USER_ID;
 @RequiredArgsConstructor
 public class PublicEventController {
 
-    private final PublicEventService publicEventService;
-    private final SubscriptionService subscriptionService;
-    private final StatsClientOrchestrator statsClientOrchestrator;
+    private final EventOrchestrator eventOrchestrator;
+    private final StatsClientGateway statsClient;
 
 
     @GetMapping
     public List<EventShortDto> getAllEvents(
-            @RequestHeader(value = X_USER_ID, required = false) Long userId,
             @RequestParam(required = false) String text,
             @RequestParam(required = false) List<Long> categories,
             @RequestParam(required = false) Boolean paid,
@@ -55,18 +50,25 @@ public class PublicEventController {
             @RequestParam(required = false) EventSort sort,
             @RequestParam(defaultValue = "0") @PositiveOrZero Integer from,
             @RequestParam(defaultValue = "10") @Positive Integer size,
-            @RequestParam(defaultValue = "false") Boolean subscriptions,
             HttpServletRequest request) {
         if (rangeStart != null && rangeEnd != null && rangeStart.isAfter(rangeEnd)) {
             throw new BadRequestException("rangeStart must be before rangeEnd");
         }
         saveHit(request);
 
-        EventSearchParams params = new EventSearchParams(text, categories, paid, rangeStart, rangeEnd, onlyAvailable,
-                sort, from, size);
-        return subscriptions ?
-                getEventsBySubscription(params, userId) :
-                publicEventService.getAllEvents(params);
+        EventSearchParams params = EventSearchParams.builder()
+                .text(text)
+                .categories(categories)
+                .paid(paid)
+                .rangeStart(rangeStart)
+                .rangeEnd(rangeEnd)
+                .onlyAvailable(onlyAvailable)
+                .sort(sort)
+                .from(from)
+                .size(size)
+                .build();
+
+        return eventOrchestrator.searchPublic(params);
     }
 
     @GetMapping("/{id}")
@@ -74,28 +76,17 @@ public class PublicEventController {
             @PathVariable Long id,
             HttpServletRequest request) {
         saveHit(request);
-        return publicEventService.getEventById(id);
-    }
-
-    private List<EventShortDto> getEventsBySubscription(EventSearchParams params, Long userId) {
-        if (userId == null) {
-            throw new ForbiddenException("User ID cannot be null when searching for subscription events.");
-        }
-        return subscriptionService.getEventsFromSubscriptions(userId, params);
+        return eventOrchestrator.getById(id);
     }
 
     private void saveHit(HttpServletRequest request) {
-        try {
-            String uri = request.getRequestURI();
-            String ip = request.getRemoteAddr();
+        String uri = request.getRequestURI();
+        String ip = request.getRemoteAddr();
 
-            statsClientOrchestrator.saveHit(
-                    "main-service",
-                    uri,
-                    ip
-            );
-        } catch (Exception ignored) {
-            // error logged in stats client orchestrator
-        }
+        statsClient.saveHit(
+                "main-service",
+                uri,
+                ip
+        );
     }
 }

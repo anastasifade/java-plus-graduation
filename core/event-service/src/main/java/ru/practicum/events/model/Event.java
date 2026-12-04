@@ -1,11 +1,8 @@
-package ru.practicum.main.model;
+package ru.practicum.events.model;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-import ru.practicum.main.enums.EventState;
+import lombok.*;
+import ru.practicum.common.dto.event.EventState;
 
 import java.time.LocalDateTime;
 
@@ -13,6 +10,7 @@ import java.time.LocalDateTime;
 @Table(name = "events")
 @Getter
 @Setter
+@Builder
 @NoArgsConstructor
 @AllArgsConstructor
 public class Event {
@@ -21,25 +19,28 @@ public class Event {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, length = 120)
+    private String title;
+
     @Column(nullable = false, length = 2000)
     private String annotation;
+
+    @Column(nullable = false, length = 7000)
+    private String description;
 
     @ManyToOne
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
     @Column(nullable = false)
-    private LocalDateTime createdOn;
-
-    @Column(nullable = false, length = 7000)
-    private String description;
-
-    @Column(nullable = false)
     private LocalDateTime eventDate;
 
-    @ManyToOne
-    @JoinColumn(name = "initiator_id", nullable = false)
-    private User initiator;
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private EventState state;
+
+    @Embedded
+    private Initiator initiator;
 
     @Embedded
     private Location location;
@@ -50,16 +51,22 @@ public class Event {
     @Column(name = "participant_limit", nullable = false)
     private Integer participantLimit;
 
-    @Column(name = "published_on")
-    private LocalDateTime publishedOn;
-
     @Column(name = "request_moderation", nullable = false)
     private Boolean requestModeration;
 
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private EventState state;
+    @Column(name = "created_on", nullable = false)
+    private LocalDateTime createdOn;
 
-    @Column(nullable = false, length = 120)
-    private String title;
+    @Column(name = "published_on")
+    private LocalDateTime publishedOn;
+
+    @Override
+    public String toString() {
+        return "Event{" +
+                "id=" + id +
+                ", title='" + title + '\'' +
+                ", state=" + state +
+                ", createdOn=" + createdOn +
+                '}';
+    }
 }

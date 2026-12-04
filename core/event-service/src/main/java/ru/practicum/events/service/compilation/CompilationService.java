@@ -1,15 +1,21 @@
-package ru.practicum.main.service.compilation;
+package ru.practicum.events.service.compilation;
 
-import ru.practicum.main.dto.compilation.CompilationDto;
-import ru.practicum.main.dto.compilation.NewCompilationDto;
-import ru.practicum.main.dto.compilation.UpdateCompilationRequest;
+import ru.practicum.events.dto.compilation.CompilationDto;
+import ru.practicum.events.dto.compilation.NewCompilationDto;
+import ru.practicum.events.dto.compilation.UpdateCompilationRequest;
+
+import java.util.List;
 
 public interface CompilationService {
 
-    CompilationDto createCompilation(NewCompilationDto newCompilationDto);
+    List<CompilationDto> getAll(Boolean pinned, int from, int size);
 
-    void deleteCompilation(Long compId);
+    CompilationDto getById(Long id);
 
-    CompilationDto updateCompilation(Long compId, UpdateCompilationRequest updateCompilationRequest);
+    CompilationDto create(NewCompilationDto dto);
+
+    CompilationDto update(Long compId, UpdateCompilationRequest dto);
+
+    void delete(Long compId);
 
 }

@@ -1,42 +1,34 @@
-package ru.practicum.main.mapper;
+package ru.practicum.events.mapper;
 
 import jakarta.annotation.Nullable;
 import lombok.experimental.UtilityClass;
-import ru.practicum.main.dto.compilation.CompilationDto;
-import ru.practicum.main.dto.compilation.NewCompilationDto;
-import ru.practicum.main.dto.compilation.UpdateCompilationRequest;
-import ru.practicum.main.dto.event.EventShortDto;
-import ru.practicum.main.dto.event.EventStatistics;
-import ru.practicum.main.model.Compilation;
-import ru.practicum.main.model.Event;
+import ru.practicum.common.dto.event.EventShortDto;
+import ru.practicum.events.dto.compilation.CompilationDto;
+import ru.practicum.events.dto.compilation.NewCompilationDto;
+import ru.practicum.events.dto.compilation.UpdateCompilationRequest;
+import ru.practicum.events.model.Compilation;
+import ru.practicum.events.model.Event;
 
-import java.util.Map;
-import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.List;
 
 @UtilityClass
 public class CompilationMapper {
 
-    public CompilationDto toDto(Compilation compilation, Map<Long, EventStatistics> stats) {
-        Set<EventShortDto> events = compilation.getEvents()
-                .stream()
-                .map(event -> EventMapper.toShortDto(
-                        event,
-                        stats.getOrDefault(
-                                event.getId(),
-                                new EventStatistics(0, 0)
-                        )))
-                .collect(Collectors.toSet());
-
+    public CompilationDto toDto(Compilation compilation, List<EventShortDto> events) {
         return new CompilationDto(compilation.getId(),
                 compilation.getTitle(),
                 events,
                 compilation.getPinned());
     }
 
+    public CompilationDto addStats(CompilationDto dto, List<EventShortDto> enrichedEvents) {
+        return dto.toBuilder()
+                .events(enrichedEvents)
+                .build();
+    }
 
     public Compilation toEntity(NewCompilationDto dto,
-                                Set<Event> events) {
+                                List<Event> events) {
         Compilation compilation = new Compilation();
         compilation.setTitle(dto.title());
         compilation.setPinned(dto.pinned());
@@ -46,7 +38,7 @@ public class CompilationMapper {
 
 
     public void updateEntity(UpdateCompilationRequest dto,
-                             @Nullable Set<Event> events,
+                             @Nullable List<Event> events,
                              Compilation compilation) {
         if (dto.title() != null) {
             compilation.setTitle(dto.title().trim());

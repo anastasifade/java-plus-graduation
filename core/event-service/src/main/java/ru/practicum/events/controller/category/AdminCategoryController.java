@@ -1,14 +1,14 @@
-package ru.practicum.main.controller.adminapi;
+package ru.practicum.events.controller.category;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.common.dto.event.CategoryDto;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.main.dto.category.CategoryDto;
-import ru.practicum.main.dto.category.NewCategoryDto;
-import ru.practicum.main.service.category.CategoryService;
+import ru.practicum.events.dto.category.NewCategoryDto;
+import ru.practicum.events.service.category.CategoryService;
 
 @Loggable
 @RestController
@@ -22,17 +22,17 @@ public class AdminCategoryController {
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public CategoryDto create(@Valid @RequestBody NewCategoryDto dto) {
-        return categoryService.createCategory(dto);
+        return categoryService.create(dto);
     }
 
     @PatchMapping("/{categoryId}")
     public CategoryDto update(@PathVariable Long categoryId, @Valid @RequestBody NewCategoryDto dto) {
-        return categoryService.updateCategory(categoryId, dto);
+        return categoryService.update(categoryId, dto);
     }
 
-    @DeleteMapping("/{catId}")
+    @DeleteMapping("/{categoryId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long catId) {
-        categoryService.deleteCategory(catId);
+    public void delete(@PathVariable Long categoryId) {
+        categoryService.delete(categoryId);
     }
 }

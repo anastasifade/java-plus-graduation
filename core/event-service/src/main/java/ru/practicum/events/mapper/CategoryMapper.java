@@ -1,9 +1,9 @@
-package ru.practicum.main.mapper;
+package ru.practicum.events.mapper;
 
 import lombok.experimental.UtilityClass;
-import ru.practicum.main.dto.category.CategoryDto;
-import ru.practicum.main.dto.category.NewCategoryDto;
-import ru.practicum.main.model.Category;
+import ru.practicum.common.dto.event.CategoryDto;
+import ru.practicum.events.dto.category.NewCategoryDto;
+import ru.practicum.events.model.Category;
 
 @UtilityClass
 public class CategoryMapper {
@@ -16,9 +16,5 @@ public class CategoryMapper {
         Category category = new Category();
         category.setName(dto.name().trim());
         return category;
-    }
-
-    public void updateEntity(Category category, NewCategoryDto dto) {
-        category.setName(dto.name().trim());
     }
 }

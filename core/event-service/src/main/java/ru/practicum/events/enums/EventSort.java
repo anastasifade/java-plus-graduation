@@ -1,4 +1,4 @@
-package ru.practicum.common.dto.event;
+package ru.practicum.events.enums;
 
 public enum EventSort {
     EVENT_DATE, VIEWS

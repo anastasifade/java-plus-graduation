@@ -1,4 +1,4 @@
-package ru.practicum.main.dto.compilation;
+package ru.practicum.events.dto.compilation;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -6,7 +6,7 @@ import jakarta.validation.constraints.Size;
 
 import java.util.Set;
 
-import static ru.practicum.main.constants.DtoConstants.MAX_TITLE;
+import static ru.practicum.events.constants.DomainConstants.MAX_TITLE;
 
 public record NewCompilationDto(
         @NotBlank(message = "Compilation title cannot be blank.")

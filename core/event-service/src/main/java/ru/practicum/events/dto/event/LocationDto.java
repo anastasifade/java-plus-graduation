@@ -1,4 +1,4 @@
-package ru.practicum.main.dto.event;
+package ru.practicum.events.dto.event;
 
 import jakarta.validation.constraints.NotNull;
 

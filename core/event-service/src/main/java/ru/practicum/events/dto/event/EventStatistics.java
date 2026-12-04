@@ -1,7 +1,7 @@
-package ru.practicum.main.dto.event;
+package ru.practicum.events.dto.event;
 
 public record EventStatistics(
-        long confirmedRequests,
-        long views
+        Long confirmedRequests,
+        Long views
 ) {
 }

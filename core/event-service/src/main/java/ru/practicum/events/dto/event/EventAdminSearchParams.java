@@ -1,6 +1,6 @@
-package ru.practicum.main.dto.event;
+package ru.practicum.events.dto.event;
 
-import ru.practicum.main.enums.EventState;
+import ru.practicum.common.dto.event.EventState;
 
 import java.time.LocalDateTime;
 import java.util.List;

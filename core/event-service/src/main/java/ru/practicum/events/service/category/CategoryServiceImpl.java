@@ -1,24 +1,25 @@
-package ru.practicum.main.service.category;
+package ru.practicum.events.service.category;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.practicum.main.dto.category.CategoryDto;
-import ru.practicum.main.dto.category.NewCategoryDto;
-import ru.practicum.main.exception.ConflictException;
-import ru.practicum.main.exception.NotFoundException;
-import ru.practicum.main.mapper.CategoryMapper;
-import ru.practicum.main.model.Category;
-import ru.practicum.main.repository.CategoryRepository;
-import ru.practicum.main.repository.EventRepository;
+import ru.practicum.common.dto.event.CategoryDto;
+import ru.practicum.common.exception.ConflictException;
+import ru.practicum.common.exception.NotFoundException;
+import ru.practicum.common.logging.Loggable;
+import ru.practicum.events.dto.category.NewCategoryDto;
+import ru.practicum.events.mapper.CategoryMapper;
+import ru.practicum.events.model.Category;
+import ru.practicum.events.repository.CategoryRepository;
+import ru.practicum.events.repository.EventRepository;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
 @Slf4j
 @Service
+@Loggable
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class CategoryServiceImpl implements CategoryService {
@@ -27,35 +28,33 @@ public class CategoryServiceImpl implements CategoryService {
     private final EventRepository eventRepository;
 
     @Override
-    public List<CategoryDto> getAllCategories(int from, int size) {
-        PageRequest pageRequest = PageRequest.of(from / size, size);
-        return categoryRepository.findAll(pageRequest)
+    public List<CategoryDto> getAll(int from, int size) {
+        return categoryRepository.findAll(from, size)
                 .stream()
                 .map(CategoryMapper::toDto)
                 .collect(Collectors.toList());
     }
 
     @Override
-    public CategoryDto getCategoryById(Long id) {
+    public CategoryDto getById(Long id) {
         Category category = findCategoryById(id);
         return CategoryMapper.toDto(category);
     }
 
     @Override
     @Transactional
-    public CategoryDto createCategory(NewCategoryDto dto) {
+    public CategoryDto create(NewCategoryDto dto) {
         validateName(dto.name().trim());
 
         Category category = CategoryMapper.toEntity(dto);
         Category saved = categoryRepository.save(category);
-
         log.info("New category created. Id: {}, name: {}.", saved.getId(), saved.getName());
         return CategoryMapper.toDto(saved);
     }
 
     @Override
     @Transactional
-    public CategoryDto updateCategory(Long id, NewCategoryDto dto) {
+    public CategoryDto update(Long id, NewCategoryDto dto) {
         Category category = findCategoryById(id);
 
         String name = dto.name().trim();
@@ -71,22 +70,28 @@ public class CategoryServiceImpl implements CategoryService {
 
     @Override
     @Transactional
-    public void deleteCategory(Long id) {
+    public void delete(Long id) {
+        if (!categoryRepository.existsById(id)) {
+            log.info("Category [id={}] not found. No category deleted.", id);
+            return;
+        }
+
         if (eventRepository.existsByCategoryId(id)) {
             throw new ConflictException("Cannot delete category assigned to an existing event.");
         }
+
         categoryRepository.deleteById(id);
         log.info("Category [id={}] deleted.", id);
     }
 
     private Category findCategoryById(Long id) {
         return categoryRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Could not find category with id: " + id));
+                .orElseThrow(() -> new NotFoundException(String.format("Category [id=%d] not found.", id)));
     }
 
     private void validateName(String name) {
         if (categoryRepository.existsByNameIgnoreCase(name)) {
-            throw new ConflictException("Category '" + name + "' already exists.");
+            throw new ConflictException(String.format("Category [%s] already exists.", name));
         }
     }
 }

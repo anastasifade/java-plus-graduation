@@ -1,19 +1,19 @@
-package ru.practicum.main.service.category;
+package ru.practicum.events.service.category;
 
-import ru.practicum.main.dto.category.CategoryDto;
-import ru.practicum.main.dto.category.NewCategoryDto;
+import ru.practicum.common.dto.event.CategoryDto;
+import ru.practicum.events.dto.category.NewCategoryDto;
 
 import java.util.List;
 
 public interface CategoryService {
 
-    List<CategoryDto> getAllCategories(int from, int size);
+    List<CategoryDto> getAll(int from, int size);
 
-    CategoryDto getCategoryById(Long id);
+    CategoryDto getById(Long id);
 
-    CategoryDto createCategory(NewCategoryDto dto);
+    CategoryDto create(NewCategoryDto dto);
 
-    CategoryDto updateCategory(Long id, NewCategoryDto dto);
+    CategoryDto update(Long id, NewCategoryDto dto);
 
-    void deleteCategory(Long id);
+    void delete(Long id);
 }

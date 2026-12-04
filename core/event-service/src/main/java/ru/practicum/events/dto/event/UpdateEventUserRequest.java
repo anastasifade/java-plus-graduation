@@ -1,15 +1,16 @@
-package ru.practicum.main.dto.event;
+package ru.practicum.events.dto.event;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.PositiveOrZero;
 import jakarta.validation.constraints.Size;
-import ru.practicum.main.enums.EventStateUserAction;
-import ru.practicum.main.validation.NullOrNotBlank;
+import ru.practicum.common.validation.NullOrNotBlank;
+import ru.practicum.events.enums.EventStateUserAction;
 
 import java.time.LocalDateTime;
 
-import static ru.practicum.main.constants.DtoConstants.*;
+import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
+import static ru.practicum.events.constants.DomainConstants.*;
 
 public record UpdateEventUserRequest(
         @NullOrNotBlank(message = "Event title cannot be blank.")

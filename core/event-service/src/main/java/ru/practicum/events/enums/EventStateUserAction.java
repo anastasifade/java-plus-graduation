@@ -1,6 +1,7 @@
-package ru.practicum.events.model;
+package ru.practicum.events.enums;
 
 import lombok.Getter;
+import ru.practicum.common.dto.event.EventState;
 
 @Getter
 public enum EventStateUserAction {

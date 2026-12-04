@@ -1,17 +1,31 @@
-package ru.practicum.main.service.event;
+package ru.practicum.events.service.event;
+
+import ru.practicum.common.dto.event.EventInternalDto;
+import ru.practicum.common.dto.event.EventShortDto;
+import ru.practicum.common.dto.event.SubscriptionEventSearchParams;
+import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.events.dto.event.*;
 
 import java.util.List;
 
 public interface EventService {
-    List<EventShortDto> getEvents(Long userId, Integer from, Integer size);
+    List<EventShortDto> getAllByInitiator(Long userId, Integer from, Integer size);
 
-    EventFullDto createEvent(Long userId, NewEventDto newEventDto);
+    List<EventFullDto> searchPublic(EventSearchParams params);
 
-    EventFullDto getEvent(Long userId, Long eventId);
+    List<EventFullDto> searchAdmin(EventAdminSearchParams params);
 
-    EventFullDto updateEvent(Long userId, Long eventId, UpdateEventUserRequest request);
+    List<EventShortDto> searchBySubscription(SubscriptionEventSearchParams params);
 
-    EventFullDto updateEvent(Long eventId, UpdateEventAdminRequest request);
+    EventFullDto getByInitiator(Long userId, Long eventId);
 
-    List<EventFullDto> getEventsWithParameters(EventAdminSearchParams params);
+    EventFullDto getById(Long id);
+
+    EventInternalDto getInternalDetailsById(Long id);
+
+    EventFullDto create(UserShortDto initiator, NewEventDto newEventDto);
+
+    EventFullDto updateByInitiator(Long initiatorId, Long eventId, UpdateEventUserRequest request);
+
+    EventFullDto updateByAdmin(Long eventId, UpdateEventAdminRequest request);
 }
