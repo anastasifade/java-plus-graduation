@@ -17,7 +17,7 @@ public class BooleanExpressionBuilder {
     public BooleanBuilder build(EventSearchParams params) {
         BooleanBuilder exp = new BooleanBuilder()
                 .and(QEvent.event.state.eq(EventState.PUBLISHED));
-        addTextFilter(exp, params.text().toLowerCase());
+        addTextFilter(exp, params.text());
         addCategoryFilter(exp, params.categories());
         addPaidFilter(exp, params.paid());
         addDateRangeFilter(exp, params.rangeStart(), params.rangeEnd());
@@ -44,7 +44,7 @@ public class BooleanExpressionBuilder {
 
     private void addTextFilter(BooleanBuilder exp, String text) {
         if (text == null || text.isBlank()) return;
-        exp.andAnyOf(QEvent.event.annotation.toLowerCase().contains(text),
+        exp.andAnyOf(QEvent.event.annotation.toLowerCase().contains(text.toLowerCase()),
                 QEvent.event.description.toLowerCase().contains(text));
     }
 
