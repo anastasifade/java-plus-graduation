@@ -1,4 +1,4 @@
-package ru.practicum.request.model;
+package ru.practicum.requests.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -33,4 +33,15 @@ public class ParticipationRequest {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private RequestStatus status;
+
+    @Override
+    public String toString() {
+        return "ParticipationRequest{" +
+                "id=" + id +
+                ", created=" + created +
+                ", eventId=" + eventId +
+                ", requesterId=" + requesterId +
+                ", status=" + status +
+                '}';
+    }
 }

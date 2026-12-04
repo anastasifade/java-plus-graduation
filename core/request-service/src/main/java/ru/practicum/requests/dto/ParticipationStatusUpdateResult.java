@@ -1,9 +1,9 @@
 package ru.practicum.requests.dto;
 
-import java.util.Set;
+import java.util.List;
 
-public record EventRequestStatusUpdateResult(
-        Set<ParticipationRequestDto> confirmedRequests,
-        Set<ParticipationRequestDto> rejectedRequests
+public record ParticipationStatusUpdateResult(
+        List<ParticipationRequestDto> confirmedRequests,
+        List<ParticipationRequestDto> rejectedRequests
 ) {
 }

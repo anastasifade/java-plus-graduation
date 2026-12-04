@@ -1,11 +1,11 @@
-package ru.practicum.request.dto;
+package ru.practicum.requests.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import ru.practicum.common.dto.request.RequestStatus;
 
 import java.time.LocalDateTime;
 
-import static ru.practicum.common.constants.Format.DATE_TIME_PATTERN;
+import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
 
 public record ParticipationRequestDto(
         Long id,

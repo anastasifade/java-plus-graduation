@@ -7,7 +7,7 @@ import ru.practicum.common.validation.ValidUpdateRequestStatus;
 
 import java.util.Set;
 
-public record EventRequestStatusUpdateRequest(
+public record ParticipationStatusUpdateRequest(
         @NotEmpty(message = "At least one participation request must be provided.")
         Set<@NotNull(message = "Participation request identifier cannot be null.")
                 Long> requestIds,

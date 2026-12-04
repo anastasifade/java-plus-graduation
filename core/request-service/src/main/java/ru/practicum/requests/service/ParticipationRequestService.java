@@ -1,21 +1,28 @@
-package ru.practicum.main.service.request;
+package ru.practicum.requests.service;
 
-import ru.practicum.main.dto.request.EventRequestStatusUpdateRequest;
-import ru.practicum.main.dto.request.EventRequestStatusUpdateResult;
-import ru.practicum.main.dto.request.ParticipationRequestDto;
+import ru.practicum.common.dto.event.EventInternalDto;
+import ru.practicum.common.dto.request.ParticipationRequestCount;
+import ru.practicum.common.dto.request.RequestStatus;
+import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.requests.dto.ParticipationRequestDto;
+import ru.practicum.requests.dto.ParticipationStatusUpdateRequest;
+import ru.practicum.requests.dto.ParticipationStatusUpdateResult;
 
 import java.util.List;
 
 public interface ParticipationRequestService {
 
-    List<ParticipationRequestDto> getUserRequests(Long userId);
+    List<ParticipationRequestDto> getByRequester(Long userId);
 
-    ParticipationRequestDto createRequest(Long userId, Long eventId);
+    List<ParticipationRequestDto> getByEvent(Long eventId);
 
-    ParticipationRequestDto cancelRequest(Long userId, Long requestId);
+    List<ParticipationRequestCount> countAllByEventAndStatus(List<Long> eventIds, RequestStatus status);
 
-    List<ParticipationRequestDto>  getEventRequests(Long userId, Long eventId);
+    ParticipationRequestDto create(UserShortDto requester, EventInternalDto event);
 
-    EventRequestStatusUpdateResult changeRequestStatus(Long userId, Long eventId, EventRequestStatusUpdateRequest dto);
+    ParticipationStatusUpdateResult updateStatus(UserShortDto requester,
+                                                 EventInternalDto event,
+                                                 ParticipationStatusUpdateRequest dto);
 
+    ParticipationRequestDto cancel(Long userId, Long requestId);
 }

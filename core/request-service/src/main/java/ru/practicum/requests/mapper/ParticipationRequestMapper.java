@@ -1,11 +1,11 @@
-package ru.practicum.request.mapper;
+package ru.practicum.requests.mapper;
 
 import lombok.experimental.UtilityClass;
 import ru.practicum.common.dto.event.EventInternalDto;
-import ru.practicum.common.dto.user.UserShortDto;
-import ru.practicum.request.dto.ParticipationRequestDto;
 import ru.practicum.common.dto.request.RequestStatus;
-import ru.practicum.request.model.ParticipationRequest;
+import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.requests.dto.ParticipationRequestDto;
+import ru.practicum.requests.model.ParticipationRequest;
 
 import java.time.LocalDateTime;
 
