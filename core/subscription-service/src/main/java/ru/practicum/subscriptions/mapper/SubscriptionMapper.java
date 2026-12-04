@@ -1,18 +1,18 @@
-package ru.practicum.main.mapper;
+package ru.practicum.subscriptions.mapper;
 
 import lombok.experimental.UtilityClass;
-import ru.practicum.main.dto.subscription.SubscriptionDto;
-import ru.practicum.main.dto.user.UserShortDto;
-import ru.practicum.main.model.Subscription;
-import ru.practicum.main.model.User;
+import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.subscriptions.dto.SubscriptionDto;
+import ru.practicum.subscriptions.model.Subscription;
 
 import java.time.LocalDateTime;
 
 @UtilityClass
 public class SubscriptionMapper {
 
-    public SubscriptionDto toSubscriptionDto(Subscription subscription,
-                                                    UserShortDto author, UserShortDto subscriber) {
+    public SubscriptionDto toSubscriptionDto(Subscription subscription) {
+        UserShortDto subscriber = new UserShortDto(subscription.getSubscriberId(), subscription.getSubscriberName());
+        UserShortDto author = new UserShortDto(subscription.getAuthorId(), subscription.getAuthorName());
         return new SubscriptionDto(subscription.getId(),
                 subscriber,
                 author,
@@ -20,11 +20,17 @@ public class SubscriptionMapper {
         );
     }
 
-    public Subscription toSubscription(User subscriber, User author) {
+    public Subscription toSubscription(UserShortDto subscriber, UserShortDto author) {
         Subscription subscription = new Subscription();
-        subscription.setSubscriber(subscriber);
-        subscription.setAuthor(author);
+
+        subscription.setSubscriberId(subscriber.id());
+        subscription.setSubscriberName(subscriber.name());
+
+        subscription.setAuthorId(author.id());
+        subscription.setAuthorName(author.name());
+
         subscription.setCreatedAt(LocalDateTime.now());
+
         return subscription;
     }
 

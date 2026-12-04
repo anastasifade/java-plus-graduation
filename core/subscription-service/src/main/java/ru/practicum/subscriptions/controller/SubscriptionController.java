@@ -1,4 +1,4 @@
-package ru.practicum.main.controller.publicapi;
+package ru.practicum.subscriptions.controller;
 
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
@@ -7,18 +7,18 @@ import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.common.dto.event.EventShortDto;
+import ru.practicum.common.dto.event.SubscriptionEventSearchParams;
+import ru.practicum.common.exception.ForbiddenException;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.main.dto.event.EventSearchParams;
-import ru.practicum.main.dto.event.EventShortDto;
-import ru.practicum.main.dto.subscription.SubscriptionDto;
-import ru.practicum.main.exception.ForbiddenException;
-import ru.practicum.main.service.subscription.SubscriptionService;
+import ru.practicum.subscriptions.dto.SubscriptionDto;
+import ru.practicum.subscriptions.service.SubscriptionOrchestrator;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
-import static ru.practicum.main.constants.DtoConstants.DATE_TIME_PATTERN;
-import static ru.practicum.common.constants.HeaderConstants.X_USER_ID;
+import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
+import static ru.practicum.common.core.constants.HeaderConstants.X_USER_ID;
 
 @Loggable
 @Validated
@@ -27,7 +27,7 @@ import static ru.practicum.common.constants.HeaderConstants.X_USER_ID;
 @RequiredArgsConstructor
 public class SubscriptionController {
 
-    private final SubscriptionService subscriptionService;
+    private final SubscriptionOrchestrator subscriptionOrchestrator;
 
     @PostMapping("/subscriptions/{authorId}")
     @ResponseStatus(HttpStatus.CREATED)
@@ -35,7 +35,7 @@ public class SubscriptionController {
                           @PathVariable(name = "authorId") Long authorId,
                           @RequestHeader(X_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
-        subscriptionService.subscribe(userId, authorId);
+        subscriptionOrchestrator.subscribe(userId, authorId);
     }
 
     @DeleteMapping("/subscriptions/{authorId}")
@@ -44,21 +44,21 @@ public class SubscriptionController {
                             @PathVariable(name = "authorId") Long authorId,
                             @RequestHeader(X_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
-        subscriptionService.unsubscribe(userId, authorId);
+        subscriptionOrchestrator.unsubscribe(userId, authorId);
     }
 
     @GetMapping("/subscriptions")
     public List<SubscriptionDto> getSubscriptions(@PathVariable(name = "userId") Long userId,
                                                   @RequestHeader(X_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
-        return subscriptionService.getSubscriptions(userId);
+        return subscriptionOrchestrator.getSubscriptions(userId);
     }
 
     @GetMapping("/subscribers")
     public List<SubscriptionDto> getSubscribers(@PathVariable(name = "userId") Long userId,
                                                 @RequestHeader(X_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
-        return subscriptionService.getSubscribers(userId);
+        return subscriptionOrchestrator.getSubscribers(userId);
     }
 
     @GetMapping("/subscriptions/events")
@@ -82,9 +82,13 @@ public class SubscriptionController {
     ) {
 
         authorize(requesterId, userId);
-        EventSearchParams params = new EventSearchParams(null, null, null, start, end,
-                null, null, from, size);
-        return subscriptionService.getEventsFromSubscriptions(userId, params);
+        SubscriptionEventSearchParams params = SubscriptionEventSearchParams.builder()
+                .start(start)
+                .end(end)
+                .from(from)
+                .size(size)
+                .build();
+        return subscriptionOrchestrator.getEventsBySubscriptions(userId, params);
     }
 
     private void authorize(Long requesterId, Long targetId) {

@@ -1,6 +1,6 @@
-package ru.practicum.main.dto.subscription;
+package ru.practicum.subscriptions.dto;
 
-import ru.practicum.main.dto.user.UserShortDto;
+import ru.practicum.common.dto.user.UserShortDto;
 
 import java.time.LocalDateTime;
 

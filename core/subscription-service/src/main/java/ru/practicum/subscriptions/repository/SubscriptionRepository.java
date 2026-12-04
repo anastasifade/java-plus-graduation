@@ -1,7 +1,7 @@
-package ru.practicum.main.repository;
+package ru.practicum.subscriptions.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import ru.practicum.main.model.Subscription;
+import ru.practicum.subscriptions.model.Subscription;
 
 import java.util.List;
 

@@ -1,4 +1,4 @@
-package ru.practicum.main.model;
+package ru.practicum.subscriptions.model;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -20,14 +20,28 @@ public class Subscription {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "subscriber_id", nullable = false)
-    private User subscriber;
+    @Column(name = "subscriber_id", nullable = false)
+    private Long subscriberId;
 
-    @ManyToOne
-    @JoinColumn(name = "author_id", nullable = false)
-    private User author;
+    @Column(name = "subscriber_name", nullable = false)
+    private String subscriberName;
+
+    @Column(name = "author_id", nullable = false)
+    private Long authorId;
+
+    @Column(name = "author_name", nullable = false)
+    private String authorName;
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+
+    @Override
+    public String toString() {
+        return "Subscription{" +
+                "id=" + id +
+                ", authorId=" + authorId +
+                ", subscriberId=" + subscriberId +
+                ", createdAt=" + createdAt +
+                '}';
+    }
 }

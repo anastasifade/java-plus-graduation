@@ -1,21 +1,18 @@
-package ru.practicum.main.service.subscription;
+package ru.practicum.subscriptions.service;
 
-import ru.practicum.main.dto.event.EventSearchParams;
-import ru.practicum.main.dto.event.EventShortDto;
-import ru.practicum.main.dto.subscription.SubscriptionDto;
+import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.subscriptions.dto.SubscriptionDto;
 
 import java.util.List;
 
 public interface SubscriptionService {
 
-    void subscribe(Long subscriberId, Long authorId);
+    void subscribe(UserShortDto subscriber, UserShortDto author);
 
     void unsubscribe(Long subscriberId, Long authorId);
 
     List<SubscriptionDto> getSubscriptions(Long userId);
 
     List<SubscriptionDto> getSubscribers(Long userId);
-
-    List<EventShortDto> getEventsFromSubscriptions(Long userId, EventSearchParams params);
 
 }
