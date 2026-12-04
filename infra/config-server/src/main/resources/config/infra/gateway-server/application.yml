@@ -2,21 +2,55 @@ spring:
   cloud:
     gateway:
       routes:
-        - id: main-service-admin
-          uri: lb://main-service
+        - id: user-service-admin
+          uri: lb://user-service
           predicates:
-            - Path=/admin/**
+            - Path=/admin/users/**
 
-        - id: main-service-private
-          uri: lb://main-service
+        - id: subscription-service
+          uri: lb://subscription-service
           predicates:
-            - Path=/users/**
+            - Path=/users/*/subscribers,/users/*/subscriptions,/users/*/subscriptions/**
 
-        - id: main-service-public
-          uri: lb://main-service
+        - id: request-service-private
+          uri: lb://request-service
           predicates:
-            - Path=/events/**,/compilations/**,/categories/**
+            - Path=/users/*/requests,/users/*/requests/*/cancel,/users/*/events/*/requests
 
+        - id: event-service-categories-admin
+          uri: lb://event-service
+          predicates:
+            - Path=/admin/categories/**
+
+        - id: event-service-categories-public
+          uri: lb://event-service
+          predicates:
+            - Path=/categories/**
+
+        - id: event-service-compilations-admin
+          uri: lb://event-service
+          predicates:
+            - Path=/admin/compilations/**
+
+        - id: event-service-compilations-public
+          uri: lb://event-service
+          predicates:
+            - Path=/compilations/**
+
+        - id: event-service-events-admin
+          uri: lb://event-service
+          predicates:
+            - Path=/admin/events/**
+
+        - id: event-service-events-private
+          uri: lb://event-service
+          predicates:
+            - Path=/users/*/events/**
+
+        - id: event-service-events-public
+          uri: lb://event-service
+          predicates:
+            - Path=/events/**
 
 eureka:
   client:

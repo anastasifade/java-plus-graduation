@@ -1,9 +1,9 @@
 spring:
   datasource:
-    driver-class-name: org.postgresql.Driver
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/stats}
-    username: ${SPRING_DATASOURCE_USERNAME:stats}
-    password: ${SPRING_DATASOURCE_PASSWORD:stats}
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/stats_db
+    username: dbuser
+    password: 12345
   jpa:
     hibernate:
       ddl-auto: validate
@@ -18,4 +18,5 @@ management:
         include: health
 
 server:
-  port: 0
+  port:
+    0

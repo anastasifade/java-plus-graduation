@@ -6,6 +6,10 @@ import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
 import org.springframework.stereotype.Component;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 @Slf4j
 @Aspect
 @Component
@@ -14,10 +18,16 @@ public class LoggingAspect {
             "|| @within(ru.practicum.common.logging.Loggable)")
     public Object logExecutionTime(ProceedingJoinPoint joinPoint) throws Throwable {
         log.info("Entering method: {}.", joinPoint.getSignature());
-        log.info("Request params: {}.", joinPoint.getArgs());
+        if (joinPoint.getArgs() != null) {
+            List<Object> args = Arrays.stream(joinPoint.getArgs()).map(arg -> {
+                if (arg == null) return "null";
+                return arg;
+            }).toList();
+            log.info("Request params: {}.", args);
+        }
         Object result = joinPoint.proceed();
         log.info("Exiting method: {}.", joinPoint.getSignature());
-        log.debug("Response: {}.", result);
+        log.info("Response: {}.", result);
 
         return result;
     }

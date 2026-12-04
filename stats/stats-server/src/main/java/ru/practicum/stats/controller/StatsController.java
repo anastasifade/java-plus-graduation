@@ -1,28 +1,26 @@
 package ru.practicum.stats.controller;
 
 import jakarta.validation.Valid;
-import jakarta.validation.constraints.Past;
-import jakarta.validation.constraints.PastOrPresent;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import ru.practicum.common.dto.stats.EndpointHit;
+import ru.practicum.common.dto.stats.ViewStats;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.stats.dto.EndpointHit;
 import ru.practicum.stats.dto.StatsRequest;
-import ru.practicum.stats.dto.ViewStats;
-import ru.practicum.stats.exception.InvalidRequestParams;
+import ru.practicum.common.exception.InvalidRequestParams;
 import ru.practicum.stats.service.StatsService;
 
 import java.time.LocalDateTime;
 import java.util.List;
 
+import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
+
 @Loggable
 @RestController
 @RequiredArgsConstructor
 public class StatsController {
-
-    private static final String PATTERN = "yyyy-MM-dd HH:mm:ss";
 
     private final StatsService statsService;
 
@@ -30,11 +28,11 @@ public class StatsController {
     @ResponseStatus(HttpStatus.OK)
     public List<ViewStats> getStats(
             @RequestParam
-            @DateTimeFormat(pattern = PATTERN)
+            @DateTimeFormat(pattern = DATE_TIME_PATTERN)
             LocalDateTime start,
 
             @RequestParam
-            @DateTimeFormat(pattern = PATTERN)
+            @DateTimeFormat(pattern = DATE_TIME_PATTERN)
             LocalDateTime end,
 
             @RequestParam(required = false)
