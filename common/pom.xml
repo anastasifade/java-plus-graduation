@@ -14,6 +14,8 @@
     <modules>
         <module>common-dto</module>
         <module>common-utils</module>
+        <module>common-client</module>
+        <module>common-core</module>
     </modules>
 
     <properties>
