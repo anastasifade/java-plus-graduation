@@ -1,8 +1,8 @@
 package ru.practicum.stats.service;
 
-import ru.practicum.stats.dto.EndpointHit;
+import ru.practicum.common.dto.stats.EndpointHit;
+import ru.practicum.common.dto.stats.ViewStats;
 import ru.practicum.stats.dto.StatsRequest;
-import ru.practicum.stats.dto.ViewStats;
 
 import java.util.List;
 
