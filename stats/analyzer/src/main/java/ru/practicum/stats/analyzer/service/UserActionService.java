@@ -20,7 +20,6 @@ import java.util.stream.Collectors;
 
 @Slf4j
 @Service
-@Loggable
 @RequiredArgsConstructor
 @Transactional(readOnly = true)
 public class UserActionService {

@@ -25,7 +25,7 @@ public class EventSimilarityProcessor extends BaseProcessor {
     public EventSimilarityProcessor(KafkaAnalyzerClientConfig config,
                                     KafkaAnalyzerTopics topics,
                                     EventSimilarityService service) {
-        super(config.getSimilarityConsumer(), List.of(topics.getActions()), CONSUME_ATTEMPT_TIMEOUT);
+        super(config.getSimilarityConsumer(), List.of(topics.getSimilarity()), CONSUME_ATTEMPT_TIMEOUT);
         this.service = service;
     }
 
