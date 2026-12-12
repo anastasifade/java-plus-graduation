@@ -15,4 +15,8 @@ public interface ParticipationRequestClient {
     List<ParticipationRequestCount> getRequestCount(@RequestParam List<Long> eventIds,
                                                            @RequestParam RequestStatus status);
 
+    @GetMapping("/internal/requests/exists")
+    boolean existsConfirmed(@RequestParam Long userId,
+                            @RequestParam Long eventId);
+
 }

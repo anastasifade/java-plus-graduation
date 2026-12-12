@@ -41,7 +41,7 @@ public record EventFullDto(
 
         Long confirmedRequests,
 
-        Long views,
+        Double rating,
 
         Boolean requestModeration
 ) {

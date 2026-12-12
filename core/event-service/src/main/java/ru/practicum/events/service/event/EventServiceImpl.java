@@ -77,6 +77,12 @@ public class EventServiceImpl implements EventService {
     }
 
     @Override
+    public List<EventShortDto> getAllByIds(List<Long> eventIds) {
+        List<Event> events = eventRepository.findAllById(eventIds);
+        return asShortDto(events);
+    }
+
+    @Override
     public EventFullDto getById(Long id) {
         Event event = eventRepository.findByIdAndState(id, EventState.PUBLISHED)
                 .orElseThrow(() -> new NotFoundException(String.format("Event [id=%d] not found.", id)));

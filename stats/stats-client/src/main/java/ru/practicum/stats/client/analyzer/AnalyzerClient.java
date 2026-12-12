@@ -17,7 +17,7 @@ public class AnalyzerClient {
     @GrpcClient("analyzer")
     private RecommendationsControllerGrpc.RecommendationsControllerBlockingStub client;
 
-    public List<EventScore> getInteractionsCount(List<Long> eventIds) {
+    public List<EventScore> getRating(List<Long> eventIds) {
         Iterator<RecommendedEventProto> iterator =
                 client.getInteractionsCount(AnalyzerRequestMapper.toProto(eventIds));
 

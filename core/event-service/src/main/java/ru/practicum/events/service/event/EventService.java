@@ -19,6 +19,8 @@ public interface EventService {
 
     EventFullDto getByInitiator(Long userId, Long eventId);
 
+    List<EventShortDto> getAllByIds(List<Long> eventIds);
+
     EventFullDto getById(Long id);
 
     EventInternalDto getInternalDetailsById(Long id);

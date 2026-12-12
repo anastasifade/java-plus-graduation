@@ -42,7 +42,7 @@ public class EventMapper {
     public EventFullDto addStats(EventFullDto dto, EventStatistics stats) {
         return dto.toBuilder()
                 .confirmedRequests(stats.confirmedRequests())
-                .views(stats.views())
+                .rating(stats.rating())
                 .build();
     }
 
@@ -61,7 +61,7 @@ public class EventMapper {
     public EventShortDto addStats(EventShortDto dto, EventStatistics stats) {
         return dto.toBuilder()
                 .confirmedRequests(stats.confirmedRequests())
-                .views(stats.views())
+                .rating(stats.rating())
                 .build();
     }
 
@@ -75,7 +75,7 @@ public class EventMapper {
                 .eventDate(dto.eventDate())
                 .initiator(dto.initiator())
                 .confirmedRequests(dto.confirmedRequests())
-                .views(dto.views())
+                .rating(dto.rating())
                 .build();
     }
 

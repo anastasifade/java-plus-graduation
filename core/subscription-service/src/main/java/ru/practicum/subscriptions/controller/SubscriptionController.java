@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
-import static ru.practicum.common.core.constants.HeaderConstants.X_USER_ID;
+import static ru.practicum.common.core.constants.HeaderConstants.X_EWM_USER_ID;
 
 @Loggable
 @Validated
@@ -33,7 +33,7 @@ public class SubscriptionController {
     @ResponseStatus(HttpStatus.CREATED)
     public void subscribe(@PathVariable(name = "userId") Long userId,
                           @PathVariable(name = "authorId") Long authorId,
-                          @RequestHeader(X_USER_ID) Long requesterId) {
+                          @RequestHeader(X_EWM_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
         subscriptionOrchestrator.subscribe(userId, authorId);
     }
@@ -42,21 +42,21 @@ public class SubscriptionController {
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void unsubscribe(@PathVariable(name = "userId") Long userId,
                             @PathVariable(name = "authorId") Long authorId,
-                            @RequestHeader(X_USER_ID) Long requesterId) {
+                            @RequestHeader(X_EWM_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
         subscriptionOrchestrator.unsubscribe(userId, authorId);
     }
 
     @GetMapping("/subscriptions")
     public List<SubscriptionDto> getSubscriptions(@PathVariable(name = "userId") Long userId,
-                                                  @RequestHeader(X_USER_ID) Long requesterId) {
+                                                  @RequestHeader(X_EWM_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
         return subscriptionOrchestrator.getSubscriptions(userId);
     }
 
     @GetMapping("/subscribers")
     public List<SubscriptionDto> getSubscribers(@PathVariable(name = "userId") Long userId,
-                                                @RequestHeader(X_USER_ID) Long requesterId) {
+                                                @RequestHeader(X_EWM_USER_ID) Long requesterId) {
         authorize(requesterId, userId);
         return subscriptionOrchestrator.getSubscribers(userId);
     }
@@ -64,7 +64,7 @@ public class SubscriptionController {
     @GetMapping("/subscriptions/events")
     public List<EventShortDto> getEventsFromSubscriptions(@PathVariable(name = "userId") Long userId,
 
-                                                          @RequestHeader(X_USER_ID) Long requesterId,
+                                                          @RequestHeader(X_EWM_USER_ID) Long requesterId,
 
                                                           @RequestParam(required = false)
                                                           @DateTimeFormat(pattern = DATE_TIME_PATTERN)
