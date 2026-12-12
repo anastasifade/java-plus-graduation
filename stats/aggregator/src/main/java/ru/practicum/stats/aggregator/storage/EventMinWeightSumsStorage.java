@@ -10,7 +10,7 @@ import java.util.Map;
 
 @Loggable
 @Component
-public final class EventMinWeightSumsStorage {
+public class EventMinWeightSumsStorage {
 
     private final Map<EventId, Map<EventId, Double>> minWeightSums = new HashMap<>();
 

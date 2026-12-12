@@ -31,3 +31,10 @@ management:
     web:
       exposure:
         include: health,info
+
+server:
+  port: 0
+
+grpc:
+  server:
+    port: 0

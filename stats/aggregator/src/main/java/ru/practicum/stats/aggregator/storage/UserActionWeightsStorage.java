@@ -10,7 +10,7 @@ import java.util.Map;
 
 @Loggable
 @Component
-public final class UserActionWeightsStorage {
+public class UserActionWeightsStorage {
 
     private final Map<EventId, Map<UserId, Double>> weightsByUserByEvent = new HashMap<>();
 

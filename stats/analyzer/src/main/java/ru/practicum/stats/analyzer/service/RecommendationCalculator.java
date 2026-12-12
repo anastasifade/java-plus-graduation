@@ -9,7 +9,7 @@ import java.util.List;
 
 @Loggable
 @Component
-public final class RecommendationCalculator {
+public class RecommendationCalculator {
 
     public List<EventScore> calculate(CalculationRequest request) {
         return request.candidateEvents().stream()

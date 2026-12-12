@@ -11,9 +11,9 @@ kafka:
     actions: "stats.user-actions.v1"
     similarity: "stats.events-similarity.v1"
 
-grpc:
-  server:
-    port: 0
+server:
+  port:
+    0
 
 management:
   endpoints:

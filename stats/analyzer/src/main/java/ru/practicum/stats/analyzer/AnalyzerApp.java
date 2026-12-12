@@ -29,7 +29,7 @@ public class AnalyzerApp {
     private static void startEventSimilarityThread(ConfigurableApplicationContext context) {
         final EventSimilarityProcessor processor = context.getBean(EventSimilarityProcessor.class);
         Thread eventSimilarityThread = new Thread(processor);
-        eventSimilarityThread.setName("tEventSimilarityProcessorThread");
+        eventSimilarityThread.setName("EventSimilarityProcessorThread");
         eventSimilarityThread.start();
     }
 }

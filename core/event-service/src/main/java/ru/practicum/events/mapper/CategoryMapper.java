@@ -6,6 +6,9 @@ import ru.practicum.events.model.Category;
 
 public final class CategoryMapper {
 
+    private CategoryMapper() {
+    }
+
     public static CategoryDto toDto(Category category) {
         return new CategoryDto(category.getId(), category.getName());
     }

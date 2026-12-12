@@ -15,7 +15,7 @@ import java.util.stream.Collectors;
 @Loggable
 @Component
 @RequiredArgsConstructor
-public final class EventSimilarityCalculator {
+public class EventSimilarityCalculator {
 
     private final EventWeightsSumStorage eventWeightSums;
     private final EventMinWeightSumsStorage eventPairsMinWeightSums;

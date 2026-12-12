@@ -14,7 +14,7 @@ import java.util.stream.Collectors;
 
 @Loggable
 @Component
-public final class EventWeightsSumStorage {
+public class EventWeightsSumStorage {
 
     private final Map<EventId, Double> weightSums = new HashMap<>();
 

@@ -12,6 +12,9 @@ import java.util.List;
 
 public final class CompilationMapper {
 
+    private CompilationMapper() {
+    }
+
     public static CompilationDto toDto(Compilation compilation, List<EventShortDto> events) {
         return new CompilationDto(compilation.getId(),
                 compilation.getTitle(),

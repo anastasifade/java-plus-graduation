@@ -15,6 +15,9 @@ import java.time.LocalDateTime;
 
 public final class EventMapper {
 
+    private EventMapper() {
+    }
+
     public static EventFullDto toFullDto(Event event) {
         LocationDto location = event.getLocation() != null ?
                 new LocationDto(event.getLocation().getLat(), event.getLocation().getLon()) : null;
