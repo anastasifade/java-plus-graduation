@@ -1,7 +1,6 @@
 package ru.practicum.events.mapper;
 
 import jakarta.annotation.Nullable;
-import lombok.experimental.UtilityClass;
 import ru.practicum.common.dto.event.EventShortDto;
 import ru.practicum.events.dto.compilation.CompilationDto;
 import ru.practicum.events.dto.compilation.NewCompilationDto;
@@ -11,24 +10,23 @@ import ru.practicum.events.model.Event;
 
 import java.util.List;
 
-@UtilityClass
-public class CompilationMapper {
+public final class CompilationMapper {
 
-    public CompilationDto toDto(Compilation compilation, List<EventShortDto> events) {
+    public static CompilationDto toDto(Compilation compilation, List<EventShortDto> events) {
         return new CompilationDto(compilation.getId(),
                 compilation.getTitle(),
                 events,
                 compilation.getPinned());
     }
 
-    public CompilationDto addStats(CompilationDto dto, List<EventShortDto> enrichedEvents) {
+    public static CompilationDto addStats(CompilationDto dto, List<EventShortDto> enrichedEvents) {
         return dto.toBuilder()
                 .events(enrichedEvents)
                 .build();
     }
 
-    public Compilation toEntity(NewCompilationDto dto,
-                                List<Event> events) {
+    public static Compilation toEntity(NewCompilationDto dto,
+                                       List<Event> events) {
         Compilation compilation = new Compilation();
         compilation.setTitle(dto.title());
         compilation.setPinned(dto.pinned());
@@ -37,9 +35,9 @@ public class CompilationMapper {
     }
 
 
-    public void updateEntity(UpdateCompilationRequest dto,
-                             @Nullable List<Event> events,
-                             Compilation compilation) {
+    public static void updateEntity(UpdateCompilationRequest dto,
+                                    @Nullable List<Event> events,
+                                    Compilation compilation) {
         if (dto.title() != null) {
             compilation.setTitle(dto.title().trim());
         }
