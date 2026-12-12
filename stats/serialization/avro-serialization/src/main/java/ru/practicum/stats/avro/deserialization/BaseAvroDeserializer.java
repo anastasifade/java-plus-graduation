@@ -1,4 +1,4 @@
-package ru.practicum.stats.serialization.avro.deserialization;
+package ru.practicum.stats.avro.deserialization;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.Schema;

@@ -1,4 +1,4 @@
-package ru.practicum.stats.serialization.avro.deserialization;
+package ru.practicum.stats.avro.deserialization;
 
 import ru.practicum.ewm.stats.avro.EventSimilarityAvro;
 

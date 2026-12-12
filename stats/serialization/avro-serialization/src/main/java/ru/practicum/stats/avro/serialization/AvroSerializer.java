@@ -1,4 +1,4 @@
-package ru.practicum.stats.serialization.avro.serialization;
+package ru.practicum.stats.avro.serialization;
 
 import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.io.BinaryEncoder;
