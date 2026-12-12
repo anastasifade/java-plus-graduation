@@ -40,17 +40,23 @@ public class UserActionService {
     }
 
     public Set<Long> getViewedEventIds(Long user) {
-        return repository.findAllByUser(user)
+        return repository.findAllViewed(user)
                 .stream()
-                .map(UserAction::getEvent)
                 .collect(Collectors.toSet());
     }
 
-    public List<EventScore> getRecentlyViewed(Long user, int limit) {
-        return repository.findAllByUserOrderByTimestampDesc(user, Limit.of(limit))
+    public List<EventScore> getViewedEventsWithScores(Long user) {
+        return repository.findAllByUser(user)
                 .stream()
-                .map(interaction -> new EventScore(interaction.getEvent(), interaction.getScore()))
+                .map(interaction -> new EventScore(
+                        interaction.getEvent(),
+                        interaction.getScore()
+                ))
                 .toList();
+    }
+
+    public List<Long> getRecentlyViewed(Long user, int limit) {
+        return repository.findRecentlyViewed(user, Limit.of(limit));
     }
 
     @Transactional

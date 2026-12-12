@@ -27,4 +27,13 @@ public interface EventSimilarityRepository extends JpaRepository<EventSimilarity
             order by e.score desc
             """)
     List<EventSimilarity> findMostSimilarTo(@Param("events") Collection<Long> events, Limit limit);
+
+    @Query("""
+            select e from EventSimilarity e
+            where (e.firstEvent in :compared and e.secondEvent in :viewed)
+            or (e.secondEvent in :compared and e.firstEvent in :viewed)
+            order by e.score desc
+            """)
+    List<EventSimilarity> findMostSimilarViewed(@Param("compared") Collection<Long> comparedEvents,
+                                                @Param("viewed") Collection<Long> viewedEvents);
 }

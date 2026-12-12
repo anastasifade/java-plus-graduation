@@ -45,6 +45,10 @@ public class EventSimilarityService {
                 .toList();
     }
 
+    public List<EventPairScore> findSimilarViewed(Set<Long> comparedEvents, Set<Long> viewedEvents) {
+        return asEventScore(repository.findMostSimilarViewed(comparedEvents, viewedEvents), viewedEvents);
+    }
+
     @Transactional
     public void register(EventSimilarityAvro request) {
         Optional<EventSimilarity> existingSimilarityOptional = findExistingByEventPair(
