@@ -28,8 +28,8 @@ public class EventSimilarityCalculator {
                 .stream()
                 .map(EventWeight::event)
                 .map(event -> new EventSimilarity(
-                        request.event(),
-                        event,
+                        new EventId(Math.min(request.event().id(), event.id())),
+                        new EventId(Math.max(request.event().id(), event.id())),
                         calculateSimilarity(numeratorValuesByEvent.getOrDefault(event, 0.0),
                                 denominatorValuesByEvent.getOrDefault(event, 0.0))))
                 .toList();
