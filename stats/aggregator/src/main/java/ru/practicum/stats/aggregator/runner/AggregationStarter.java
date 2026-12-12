@@ -26,7 +26,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public final class AggregationStarter {
 
-    private static final Duration CONSUME_ATTEMPT_TIMEOUT = Duration.ofMillis(1000);
+    private static final Duration CONSUME_ATTEMPT_TIMEOUT = Duration.ofMillis(250);
 
     private final Consumer<String, SpecificRecordBase> consumer;
     private final KafkaEventSimilarityProducer producer;

@@ -27,7 +27,7 @@ public class UserActionMapper {
     public void updateUserAction(UserAction existing, UserActionAvro avro) {
         Double newScore = scoreByAction.get(avro.getActionType());
 
-        if (existing.getScore() > newScore) {
+        if (existing.getScore() < newScore) {
             existing.setScore(newScore);
         }
 
