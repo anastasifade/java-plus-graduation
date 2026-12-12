@@ -1,8 +1,11 @@
 package ru.practicum.requests.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.practicum.client.common.user.UserClient;
+import ru.practicum.common.dto.action.ActionType;
+import ru.practicum.common.dto.action.UserAction;
 import ru.practicum.common.dto.event.EventInternalDto;
 import ru.practicum.common.dto.request.ParticipationRequestCount;
 import ru.practicum.common.dto.request.RequestStatus;
@@ -13,14 +16,18 @@ import ru.practicum.requests.client.EventClient;
 import ru.practicum.requests.dto.ParticipationRequestDto;
 import ru.practicum.requests.dto.ParticipationStatusUpdateRequest;
 import ru.practicum.requests.dto.ParticipationStatusUpdateResult;
+import ru.practicum.stats.client.collector.CollectorClient;
 
+import java.time.Instant;
 import java.util.List;
 
+@Slf4j
 @Loggable
 @Service
 @RequiredArgsConstructor
 public class ParticipationRequestOrchestrator {
 
+    private final CollectorClient collectorClient;
     private final EventClient eventClient;
     private final UserClient userClient;
 
@@ -47,10 +54,17 @@ public class ParticipationRequestOrchestrator {
         return service.countAllByEventAndStatus(eventIds, status);
     }
 
+    public boolean existsConfirmed(Long requesterId, Long eventId) {
+        return service.existsConfirmed(requesterId, eventId);
+    }
+
     public ParticipationRequestDto create(Long requesterId, Long eventId) {
         UserShortDto requester = getUser(requesterId);
         EventInternalDto event = getEvent(eventId);
-        return service.create(requester, event);
+        ParticipationRequestDto dto = service.create(requester, event);
+
+        saveAction(requesterId, eventId);
+        return dto;
     }
 
     public ParticipationStatusUpdateResult updateStatus(Long requesterId,
@@ -85,5 +99,18 @@ public class ParticipationRequestOrchestrator {
 
     private EventInternalDto getEvent(Long eventId) {
         return eventClient.getEventDetails(eventId);
+    }
+
+    private void saveAction(Long userId, Long eventId) {
+        try {
+            collectorClient.registerAction(new UserAction(
+                    userId,
+                    eventId,
+                    ActionType.ACTION_REGISTER,
+                    Instant.now()
+            ));
+        } catch (Exception e) {
+            log.error("Failed to save event participation information to stats: {}.", e.getMessage(), e);
+        }
     }
 }

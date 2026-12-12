@@ -26,4 +26,10 @@ public class InternalParticipationRequestController {
         return orchestrator.countAllByEventAndStatus(eventIds, status);
     }
 
+    @GetMapping("/exists")
+    public boolean existsConfirmed(@RequestParam Long userId,
+                                   @RequestParam Long eventId) {
+        return orchestrator.existsConfirmed(userId, eventId);
+    }
+
 }

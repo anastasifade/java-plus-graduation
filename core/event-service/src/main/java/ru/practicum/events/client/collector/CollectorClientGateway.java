@@ -25,11 +25,15 @@ public class CollectorClientGateway {
     }
 
     private void saveAction(Long userId, Long eventId, ActionType type) {
-        client.registerAction(new UserAction(
-                userId,
-                eventId,
-                type,
-                Instant.now()
-        ));
+        try {
+            client.registerAction(new UserAction(
+                    userId,
+                    eventId,
+                    type,
+                    Instant.now()
+            ));
+        } catch (Exception e) {
+            log.error("Failed to save user action information to stats: {}.", e.getMessage(), e);
+        }
     }
 }
