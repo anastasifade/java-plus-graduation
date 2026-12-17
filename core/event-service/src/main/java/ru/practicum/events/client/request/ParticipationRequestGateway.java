@@ -32,4 +32,13 @@ public class ParticipationRequestGateway {
         }
     }
 
+    public boolean existsConfirmed(Long userId, Long eventId) {
+        try {
+            return client.existsConfirmed(userId, eventId);
+        } catch (ServiceUnavailableException e) {
+            log.warn("Request service unavailable: unable to proceed with request.");
+            throw e;
+        }
+    }
+
 }

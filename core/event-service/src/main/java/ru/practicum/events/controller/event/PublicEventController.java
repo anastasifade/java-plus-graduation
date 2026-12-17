@@ -1,6 +1,5 @@
 package ru.practicum.events.controller.event;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.PositiveOrZero;
 import lombok.RequiredArgsConstructor;
@@ -10,7 +9,6 @@ import org.springframework.web.bind.annotation.*;
 import ru.practicum.common.dto.event.EventShortDto;
 import ru.practicum.common.exception.BadRequestException;
 import ru.practicum.common.logging.Loggable;
-import ru.practicum.events.client.stats.StatsClientGateway;
 import ru.practicum.events.dto.event.EventFullDto;
 import ru.practicum.events.dto.event.EventSearchParams;
 import ru.practicum.events.enums.EventSort;
@@ -20,6 +18,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
+import static ru.practicum.common.core.constants.HeaderConstants.X_EWM_USER_ID;
 
 @Loggable
 @Validated
@@ -29,8 +28,6 @@ import static ru.practicum.common.core.constants.Format.DATE_TIME_PATTERN;
 public class PublicEventController {
 
     private final EventOrchestrator eventOrchestrator;
-    private final StatsClientGateway statsClient;
-
 
     @GetMapping
     public List<EventShortDto> getAllEvents(
@@ -49,12 +46,11 @@ public class PublicEventController {
             @RequestParam(defaultValue = "false") Boolean onlyAvailable,
             @RequestParam(required = false) EventSort sort,
             @RequestParam(defaultValue = "0") @PositiveOrZero Integer from,
-            @RequestParam(defaultValue = "10") @Positive Integer size,
-            HttpServletRequest request) {
+            @RequestParam(defaultValue = "10") @Positive Integer size
+    ) {
         if (rangeStart != null && rangeEnd != null && rangeStart.isAfter(rangeEnd)) {
             throw new BadRequestException("rangeStart must be before rangeEnd");
         }
-        saveHit(request);
 
         EventSearchParams params = EventSearchParams.builder()
                 .text(text)
@@ -71,22 +67,23 @@ public class PublicEventController {
         return eventOrchestrator.searchPublic(params);
     }
 
-    @GetMapping("/{id}")
-    public EventFullDto getEventById(
-            @PathVariable Long id,
-            HttpServletRequest request) {
-        saveHit(request);
-        return eventOrchestrator.getById(id);
+    @GetMapping("/recommendations")
+    public List<EventShortDto> getRecommendations(@RequestHeader(X_EWM_USER_ID) Long userId,
+                                                  @RequestParam(defaultValue = "10") @Positive Integer limit) {
+        return eventOrchestrator.getRecommendations(userId, limit);
     }
 
-    private void saveHit(HttpServletRequest request) {
-        String uri = request.getRequestURI();
-        String ip = request.getRemoteAddr();
+    @GetMapping("/{id}")
+    public EventFullDto getEventById(
+            @RequestHeader(value = X_EWM_USER_ID, required = false) Long userId,
+            @PathVariable Long id
+    ) {
+        return userId == null ? eventOrchestrator.getById(id) : eventOrchestrator.getById(id, userId);
+    }
 
-        statsClient.saveHit(
-                "main-service",
-                uri,
-                ip
-        );
+    @PutMapping("/{eventId}/like")
+    public void like(@RequestHeader(value = X_EWM_USER_ID) Long userId,
+                     @PathVariable Long eventId) {
+        eventOrchestrator.like(eventId, userId);
     }
 }

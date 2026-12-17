@@ -16,6 +16,8 @@ public interface ParticipationRequestService {
 
     List<ParticipationRequestDto> getByEvent(Long eventId);
 
+    boolean existsConfirmed(Long requesterId, Long eventId);
+
     List<ParticipationRequestCount> countAllByEventAndStatus(List<Long> eventIds, RequestStatus status);
 
     ParticipationRequestDto create(UserShortDto requester, EventInternalDto event);

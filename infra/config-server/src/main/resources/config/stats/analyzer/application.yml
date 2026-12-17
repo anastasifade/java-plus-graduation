@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    driverClassName: org.postgresql.Driver
+    url: jdbc:postgresql://localhost:5432/stats_db
+    username: dbuser
+    password: 12345
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  sql:
+    init:
+      mode: always
+
+kafka:
+  bootstrap-servers: "localhost:9092"
+  consumer:
+    common:
+      "key.deserializer": "org.apache.kafka.common.serialization.StringDeserializer"
+    actions:
+      "value.deserializer": "ru.practicum.stats.avro.deserialization.UserActionDeserializer"
+      "group.id": "analyzer-actions"
+    similarity:
+      "value.deserializer": "ru.practicum.stats.avro.deserialization.EventSimilarityDeserializer"
+      "group.id": "analyzer-similarity"
+  topics:
+    actions: "stats.user-actions.v1"
+    similarity: "stats.events-similarity.v1"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+server:
+  port: 0
+
+grpc:
+  server:
+    port: 0

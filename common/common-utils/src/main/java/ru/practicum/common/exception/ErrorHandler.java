@@ -3,6 +3,7 @@ package ru.practicum.common.exception;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.MissingRequestHeaderException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -87,6 +88,22 @@ public class ErrorHandler {
         log.warn("Missing required param: {}", e.getMessage());
         return new ApiError(List.of(e.getStackTrace()), e.getMessage(),
                 "missing required request param", HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public ApiError handle(MissingRequestHeaderException e) {
+        log.warn("Missing request header: {}", e.getMessage());
+        return new ApiError(List.of(e.getStackTrace()), e.getMessage(),
+                "missing request header", HttpStatus.BAD_REQUEST);
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.I_AM_A_TEAPOT)
+    public ApiError handle(OutOfCoffeeException e) {
+        log.error("Unexpected exception.", e);
+        return new ApiError(List.of(e.getStackTrace()), e.getMessage(),
+                "out of coffee", HttpStatus.I_AM_A_TEAPOT);
     }
 
     @ExceptionHandler

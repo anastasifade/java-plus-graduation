@@ -4,15 +4,22 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import ru.practicum.client.common.user.UserClient;
+import ru.practicum.common.dto.analyzer.EventScore;
+import ru.practicum.common.dto.analyzer.RecommendationsRequest;
 import ru.practicum.common.dto.event.EventInternalDto;
 import ru.practicum.common.dto.event.EventShortDto;
 import ru.practicum.common.dto.event.SubscriptionEventSearchParams;
 import ru.practicum.common.dto.user.UserShortDto;
+import ru.practicum.common.exception.BadRequestException;
 import ru.practicum.common.logging.Loggable;
+import ru.practicum.events.client.collector.CollectorClientGateway;
+import ru.practicum.events.client.request.ParticipationRequestGateway;
 import ru.practicum.events.dto.event.*;
 import ru.practicum.events.enums.EventSort;
 import ru.practicum.events.mapper.EventMapper;
+import ru.practicum.stats.client.analyzer.AnalyzerClient;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Slf4j
@@ -25,6 +32,9 @@ public class EventOrchestrator {
 
     private final EventEnricher enricher;
 
+    private final AnalyzerClient analyzerClient;
+    private final CollectorClientGateway collectorClient;
+    private final ParticipationRequestGateway requestClient;
     private final UserClient userClient;
 
 
@@ -45,7 +55,7 @@ public class EventOrchestrator {
 
         if (EventSort.VIEWS.equals(params.sort())) {
             enrichedEvents = enrichedEvents.stream()
-                    .sorted((a, b) -> Long.compare(b.views(), a.views()))
+                    .sorted((a, b) -> Double.compare(b.rating(), a.rating()))
                     .toList();
         }
 
@@ -64,13 +74,36 @@ public class EventOrchestrator {
         return enricher.enrichShort(events);
     }
 
+    public List<EventShortDto> getRecommendations(Long userId, Integer limit) {
+        validateUser(userId);
+        List<Long> recommendedEvents = analyzerClient.getRecommendations(new RecommendationsRequest(userId, limit))
+                .stream()
+                .map(EventScore::eventId)
+                .toList();
+
+        List<EventShortDto> events = service.getAllByIds(recommendedEvents);
+        return enricher.enrichShort(events);
+    }
+
     public EventFullDto getByInitiator(Long initiatorId, Long eventId) {
         EventFullDto event = service.getByInitiator(initiatorId, eventId);
         return enricher.enrichFull(List.of(event)).getFirst();
     }
 
+    public EventFullDto getById(Long eventId, Long userId) {
+        EventFullDto event = getById(eventId);
+
+        if (userId != null) {
+            validateUser(userId);
+            collectorClient.saveView(userId, eventId);
+        }
+
+        return event;
+    }
+
     public EventFullDto getById(Long eventId) {
         EventFullDto event = service.getById(eventId);
+
         return enricher.enrichFull(List.of(event)).getFirst();
     }
 
@@ -81,7 +114,7 @@ public class EventOrchestrator {
     public EventFullDto create(Long initiatorId, NewEventDto dto) {
         UserShortDto initiator = userClient.getById(initiatorId);
         EventFullDto event = service.create(initiator, dto);
-        return EventMapper.addStats(event, new EventStatistics(0L, 0L));
+        return EventMapper.addStats(event, new EventStatistics(0L, 0.0));
     }
 
     public EventFullDto updateByInitiator(Long initiatorId, Long eventId, UpdateEventUserRequest request) {
@@ -93,5 +126,27 @@ public class EventOrchestrator {
         EventFullDto event = service.updateByAdmin(eventId, request);
         return enricher.enrichFull(List.of(event)).getFirst();
     }
+
+    public void like(Long eventId, Long userId) {
+        validateUser(userId);
+        EventFullDto event = service.getById(eventId);
+
+        if (event.eventDate().isBefore(LocalDateTime.now()) && requestClient.existsConfirmed(userId, eventId)) {
+            collectorClient.saveLike(userId, eventId);
+        } else {
+            log.warn("Unable to save like: user [id={}] has not attended event [id={}, date={}].",
+                    userId, eventId, event.eventDate());
+            throw new BadRequestException("Cannot like an event user has not attended.");
+        }
+    }
+
+    /**
+     * Calls user client. Throws 404 if user does not exist.
+     * @param userId user id
+     */
+    private void validateUser(Long userId) {
+        userClient.getById(userId);
+    }
+
 
 }

@@ -1,9 +1,9 @@
 package ru.practicum.events.constants;
 
-import lombok.experimental.UtilityClass;
+public final class DomainConstants {
 
-@UtilityClass
-public class DomainConstants {
+    private DomainConstants() {
+    }
 
     public static final int MAX_TITLE = 50;
 

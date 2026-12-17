@@ -48,6 +48,11 @@ public class ParticipationRequestServiceImpl implements ParticipationRequestServ
     }
 
     @Override
+    public boolean existsConfirmed(Long requesterId, Long eventId) {
+        return repository.existsByRequesterIdAndEventIdAndStatus(requesterId, eventId, RequestStatus.CONFIRMED);
+    }
+
+    @Override
     public List<ParticipationRequestCount> countAllByEventAndStatus(List<Long> eventIds, RequestStatus status) {
         return repository.countAllByEventIdAndStatus(eventIds, status);
     }
@@ -182,5 +187,6 @@ public class ParticipationRequestServiceImpl implements ParticipationRequestServ
                 .map(ParticipationRequestMapper::toDto)
                 .toList();
     }
+
 
 }

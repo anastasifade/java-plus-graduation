@@ -1,7 +1,6 @@
 package ru.practicum.events.mapper;
 
 import jakarta.annotation.Nullable;
-import lombok.experimental.UtilityClass;
 import ru.practicum.common.dto.event.EventInternalDto;
 import ru.practicum.common.dto.event.EventShortDto;
 import ru.practicum.common.dto.event.EventState;
@@ -14,10 +13,12 @@ import ru.practicum.events.model.Location;
 
 import java.time.LocalDateTime;
 
-@UtilityClass
-public class EventMapper {
+public final class EventMapper {
 
-    public EventFullDto toFullDto(Event event) {
+    private EventMapper() {
+    }
+
+    public static EventFullDto toFullDto(Event event) {
         LocationDto location = event.getLocation() != null ?
                 new LocationDto(event.getLocation().getLat(), event.getLocation().getLon()) : null;
 
@@ -39,14 +40,14 @@ public class EventMapper {
                 .build();
     }
 
-    public EventFullDto addStats(EventFullDto dto, EventStatistics stats) {
+    public static EventFullDto addStats(EventFullDto dto, EventStatistics stats) {
         return dto.toBuilder()
                 .confirmedRequests(stats.confirmedRequests())
-                .views(stats.views())
+                .rating(stats.rating())
                 .build();
     }
 
-    public EventShortDto toShortDto(Event event) {
+    public static EventShortDto toShortDto(Event event) {
         return EventShortDto.builder()
                 .id(event.getId())
                 .title(event.getTitle())
@@ -58,14 +59,14 @@ public class EventMapper {
                 .build();
     }
 
-    public EventShortDto addStats(EventShortDto dto, EventStatistics stats) {
+    public static EventShortDto addStats(EventShortDto dto, EventStatistics stats) {
         return dto.toBuilder()
                 .confirmedRequests(stats.confirmedRequests())
-                .views(stats.views())
+                .rating(stats.rating())
                 .build();
     }
 
-    public EventShortDto fullToShort(EventFullDto dto) {
+    public static EventShortDto fullToShort(EventFullDto dto) {
         return EventShortDto.builder()
                 .id(dto.id())
                 .title(dto.title())
@@ -75,11 +76,11 @@ public class EventMapper {
                 .eventDate(dto.eventDate())
                 .initiator(dto.initiator())
                 .confirmedRequests(dto.confirmedRequests())
-                .views(dto.views())
+                .rating(dto.rating())
                 .build();
     }
 
-    public EventInternalDto toInternalDto(Event event) {
+    public static EventInternalDto toInternalDto(Event event) {
         return new EventInternalDto(event.getId(),
                 event.getInitiator().getInitiatorId(),
                 event.getRequestModeration(),
@@ -87,7 +88,7 @@ public class EventMapper {
                 event.getState());
     }
 
-    public Event toEntity(NewEventDto dto, Category category, UserShortDto initiator) {
+    public static Event toEntity(NewEventDto dto, Category category, UserShortDto initiator) {
         return Event.builder()
                 .title(dto.title().trim())
                 .annotation(dto.annotation().trim())
@@ -104,7 +105,7 @@ public class EventMapper {
                 .build();
     }
 
-    public void updateEntity(Event event, UpdateEventAdminRequest dto, @Nullable Category category) {
+    public static void updateEntity(Event event, UpdateEventAdminRequest dto, @Nullable Category category) {
         if (dto.title() != null) {
             event.setTitle(dto.title().trim());
         }
@@ -142,7 +143,7 @@ public class EventMapper {
         }
     }
 
-    public void updateEntity(UpdateEventUserRequest dto, Event event, @Nullable Category category) {
+    public static void updateEntity(UpdateEventUserRequest dto, Event event, @Nullable Category category) {
         if (dto.title() != null) {
             event.setTitle(dto.title().trim());
         }
@@ -187,7 +188,7 @@ public class EventMapper {
         }
     }
 
-    private UserShortDto toInitiatorDto(Initiator initiator) {
+    private static UserShortDto toInitiatorDto(Initiator initiator) {
         return new UserShortDto(initiator.getInitiatorId(), initiator.getInitiatorName());
     }
 }
