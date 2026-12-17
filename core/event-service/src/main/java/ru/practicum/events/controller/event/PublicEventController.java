@@ -69,7 +69,7 @@ public class PublicEventController {
 
     @GetMapping("/recommendations")
     public List<EventShortDto> getRecommendations(@RequestHeader(X_EWM_USER_ID) Long userId,
-                                                  @RequestParam(defaultValue = "10") Integer limit) {
+                                                  @RequestParam(defaultValue = "10") @Positive Integer limit) {
         return eventOrchestrator.getRecommendations(userId, limit);
     }
 

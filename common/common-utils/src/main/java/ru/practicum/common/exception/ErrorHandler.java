@@ -99,6 +99,14 @@ public class ErrorHandler {
     }
 
     @ExceptionHandler
+    @ResponseStatus(HttpStatus.I_AM_A_TEAPOT)
+    public ApiError handle(OutOfCoffeeException e) {
+        log.error("Unexpected exception.", e);
+        return new ApiError(List.of(e.getStackTrace()), e.getMessage(),
+                "out of coffee", HttpStatus.I_AM_A_TEAPOT);
+    }
+
+    @ExceptionHandler
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
     public ApiError handle(Throwable e) {
         log.error("Unexpected error", e);

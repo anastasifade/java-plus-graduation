@@ -28,6 +28,7 @@ public class FeignClientErrorDecoder implements ErrorDecoder {
             case 400 -> new BadRequestException("Could not process the request: " + error.message());
             case 404 -> new NotFoundException("Resource not found: " + error.message());
             case 409 -> new ConflictException("Conflict: " + error.message());
+            case 418 -> new OutOfCoffeeException("Unexpected: " + error.message());
             case 422 -> new RequestProcessingException("Could not process the request: " + error.message());
             case 500, 501, 502, 503, 504 ->
                     new ServiceUnavailableException("Request could not be processed. Try again later.");

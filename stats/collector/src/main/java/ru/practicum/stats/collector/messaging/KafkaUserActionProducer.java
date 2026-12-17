@@ -8,8 +8,9 @@ import org.apache.kafka.clients.producer.ProducerRecord;
 import org.apache.kafka.clients.producer.RecordMetadata;
 import ru.practicum.ewm.stats.avro.UserActionAvro;
 
-import java.time.Duration;
 import java.util.concurrent.Future;
+
+import static ru.practicum.common.core.constants.KafkaConstants.KAFKA_PRODUCER_CLOSING_TIME;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -30,7 +31,7 @@ public final class KafkaUserActionProducer implements AutoCloseable {
     @Override
     public void close() {
         producer.flush();
-        producer.close(Duration.ofMillis(5000));
+        producer.close(KAFKA_PRODUCER_CLOSING_TIME);
         log.info("Kafka producer closed.");
     }
 
